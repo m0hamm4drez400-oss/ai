@@ -1,0 +1,5 @@
+# OmniAI FastAPI project
+
+Run on Windows with `run.bat`, or install `requirements.txt` and run `uvicorn app:app --host 0.0.0.0 --port 8000`. Docker: `docker compose up --build`. Open http://localhost:8000. SQLite and uploaded avatars persist in `data/` (Docker volume in Compose). Set a long random `SESSION_SECRET`; on HTTPS set `COOKIE_SECURE=true`. Ollama defaults to ports 11434 (default/vision) and 11435 (coder); set `OLLAMA_MODEL`. If unreachable, chat responds in SSE simulation mode. The requested fixed ngrok backend is not called by default to avoid forwarding account content to a third party.
+
+Includes cookie sessions, registration/login, account profile and avatar, export/delete, notification and memory preferences, sessions, model discovery, plan listing, and streaming chat. OAuth/email verification/payment integrations need credentials and are returned unavailable; 2FA endpoint is a basic local setting, not a full TOTP implementation. Review `BACKEND_CONTRACT.md` for frontend API expectations.

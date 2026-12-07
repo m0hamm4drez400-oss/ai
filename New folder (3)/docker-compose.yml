@@ -1,0 +1,16 @@
+services:
+  csgpt:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:-change-this-secret}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DATA_DIR: /app/data
+      OLLAMA_DEFAULT_URL: ${OLLAMA_DEFAULT_URL:-http://host.docker.internal:11434}
+      OLLAMA_CODER_URL: ${OLLAMA_CODER_URL:-http://host.docker.internal:11435}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+    volumes: ["csgpt_data:/app/data"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+volumes:
+  csgpt_data:
